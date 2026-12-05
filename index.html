@@ -429,6 +429,7 @@ body.is-case .screen-hit { display: block; }
 
 .t1 { left: calc(30 * var(--n)); top: calc(7 * var(--n)); }
 .t2 { left: calc(215 * var(--n)); top: calc(7 * var(--n)); }
+.t5 { left: calc(400 * var(--n)); top: calc(7 * var(--n)); }
 .t3 { right: calc(215 * var(--n)); top: calc(7 * var(--n)); }
 .t4 { right: calc(32 * var(--n)); top: calc(7 * var(--n)); }
 
@@ -835,6 +836,60 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   background: var(--green-800);
   transform: translateY(-2px);
 }
+.demo-card {
+  max-width: 920px;
+  padding: 40px 44px 36px;
+}
+.demo-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.demo-tab {
+  appearance: none;
+  border: 1.5px solid #10241b;
+  background: transparent;
+  color: #10241b;
+  font-family: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.demo-tab.active, .demo-tab:hover {
+  background: #10241b;
+  color: #ffffff;
+}
+.demo-pane { display: none; }
+.demo-pane.active { display: block; }
+.demo-video-wrap {
+  background: #0a1410;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(16,36,27,0.18);
+  aspect-ratio: 16 / 9;
+}
+.demo-video-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #0a1410;
+}
+.demo-caption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3a4a42;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.demo-caption strong { color: #10241b; }
 
 @media (max-width: 560px) {
   .modal-card { padding: 36px 28px 30px; }
@@ -875,8 +930,9 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   .t2 { right: 12px; top: 12px; left: auto; }
   .t3 { left: 12px; top: calc(12px + 44 * var(--n)); right: auto; }
   .t4 { right: 12px; top: calc(12px + 44 * var(--n)); left: auto; }
+  .t5 { left: 12px; top: calc(12px + 88 * var(--n)); right: auto; }
 
-  body.is-case .t3, body.is-case .t4 { visibility: hidden; }
+  body.is-case .t3, body.is-case .t4, body.is-case .t5 { visibility: hidden; }
   .logo, body.is-case .logo { display: none; }
 
   .m-wm {
@@ -1045,6 +1101,7 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   <nav aria-label="Primary">
     <button class="tag t1 pre" type="button">home · 莫栩</button>
     <button class="tag t2 pre" type="button">awards (10)</button>
+    <button class="tag t5 pre" type="button">demos (02)</button>
     <button class="tag t3 pre" type="button">contact &amp; bio</button>
     <a class="tag t4 pre" href="./RAG_Search_Agent_实习简历/莫栩_RAG_SearchAgent_简历.pdf" target="_blank" rel="noopener">resume pdf ↗</a>
   </nav>
@@ -1156,6 +1213,47 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   </div>
 </div>
 
+<!-- Video Demos Modal -->
+<div class="modal-bg" id="demosModal" role="dialog" aria-modal="true" aria-labelledby="demosModalTitle">
+  <div class="modal-card demo-card">
+    <span class="hole h1" aria-hidden="true"></span>
+    <span class="hole h2" aria-hidden="true"></span>
+    <span class="hole h3" aria-hidden="true"></span>
+    <span class="hole h4" aria-hidden="true"></span>
+    <div class="modal-head">
+      <div>
+        <h3 id="demosModalTitle">INTENTOPS · DEMOS</h3>
+        <p class="modal-sub">“华为杯”国家一等奖作品 · 意图驱动的网络自治智能体（实机演示录屏）</p>
+      </div>
+      <button class="modal-close" id="closeDemosModal" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="demo-tabs" role="tablist" aria-label="演示视频切换">
+      <button class="demo-tab active" type="button" role="tab" aria-selected="true" data-demo="0">01 · 全球网络 3D 态势与手势交互（00:34）</button>
+      <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="1">02 · 自治运维 Agent Harness 轨迹（00:16）</button>
+    </div>
+    <div class="demo-pane active" data-pane="0">
+      <div class="demo-video-wrap">
+        <video controls playsinline preload="metadata" poster="./videos/intentops-globe-poster.jpg">
+          <source src="./videos/intentops-globe.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="demo-caption">
+        <span><strong>IntentOps Global Intelligence：</strong>全球 8 节点 3D 态势大屏，支持摄像头实时手势旋转、缩放与下钻节点拓扑，同步追踪全局流量与 Agent 修复闭环指标。</span>
+      </div>
+    </div>
+    <div class="demo-pane" data-pane="1">
+      <div class="demo-video-wrap">
+        <video controls playsinline preload="metadata" poster="./videos/intentops-harness-poster.jpg">
+          <source src="./videos/intentops-harness.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="demo-caption">
+        <span><strong>IntentOps Autonomy Harness：</strong>隔离实验网注入真实故障（核心路由器停止通告网段）后，模型仅持 <code>bash / finish</code> 两工具完成 31 步自主排查修复与轨迹可观测审计。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   const TRANS_URL = './transition.mp4';
@@ -1246,10 +1344,13 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   const tags = Array.from(document.querySelectorAll('.tag'));
   const btnStudio = document.querySelector('.t1');
   const btnPort = document.querySelector('.t2');
+  const btnDemos = document.querySelector('.t5');
   const btnContacts = document.querySelector('.t3');
   const logoBtn = document.querySelector('.logo');
   const hint = document.querySelector('.hint');
   const modal = document.getElementById('contactModal');
+  const demosModal = document.getElementById('demosModal');
+  const closeDemosBtn = document.getElementById('closeDemosModal');
   const closeModalBtn = document.getElementById('closeModal');
 
   const mWm = document.querySelector('.m-wm');
@@ -1791,10 +1892,42 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   /* Modal & Copy */
   function openModal() { modal.classList.add('open'); }
   function closeModal() { modal.classList.remove('open'); }
+  function pauseDemoVideos() {
+    if (!demosModal) return;
+    demosModal.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (_) {} });
+  }
+  function openDemosModal() { if (demosModal) demosModal.classList.add('open'); }
+  function closeDemosModal() {
+    pauseDemoVideos();
+    if (demosModal) demosModal.classList.remove('open');
+  }
 
   btnContacts.addEventListener('click', openModal);
   closeModalBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  if (btnDemos && demosModal) {
+    btnDemos.addEventListener('click', openDemosModal);
+    closeDemosBtn.addEventListener('click', closeDemosModal);
+    demosModal.addEventListener('click', (e) => { if (e.target === demosModal) closeDemosModal(); });
+    demosModal.querySelectorAll('.demo-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = tab.dataset.demo;
+        pauseDemoVideos();
+        demosModal.querySelectorAll('.demo-tab').forEach((t) => {
+          const active = t.dataset.demo === idx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        demosModal.querySelectorAll('.demo-pane').forEach((pane) => {
+          pane.classList.toggle('active', pane.dataset.pane === idx);
+        });
+      });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && demosModal.classList.contains('open')) closeDemosModal();
+    });
+  }
   modal.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const val = btn.dataset.copy;
