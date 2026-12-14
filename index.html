@@ -982,6 +982,16 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
     transition: none !important;
   }
 }
+.tag.vili { left: calc(382 * var(--n)); top: calc(7 * var(--n)); background: var(--mint); }
+@media (max-width: 820px) {
+  .tag.vili { left: calc(50% - 43px); width: 86px; top: 12px; padding: 0; }
+}
+#film { margin: auto; border: none; padding: 0; background: #101b16; color: white;
+  width: min(94vw, 1280px, calc((100dvh - 80px) * 16 / 9)); }
+#film::backdrop { background: rgba(0, 10, 5, .85); }
+#film header { display: flex; align-items: center; justify-content: space-between; padding-left: 16px; font-size: 14px; }
+#film button { background: transparent; color: white; border: none; width: 46px; height: 46px; font-size: 24px; cursor: pointer; }
+#film video { display: block; width: 100%; aspect-ratio: 16/9; background: black; }
 </style>
 </head>
 <body>
@@ -1049,6 +1059,7 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
     <button class="tag t2 pre" type="button">awards (12)</button>
     <button class="tag t3 pre" type="button">contact &amp; bio</button>
     <a class="tag t4 pre" href="./RAG_Search_Agent_实习简历/莫栩_RAG_SearchAgent_简历.pdf" target="_blank" rel="noopener">resume pdf ↗</a>
+    <button class="tag vili pre" type="button" aria-haspopup="dialog" aria-controls="film" aria-label="播放 ViLiRAG 项目演示，1 分 35 秒">▶ ViLiRAG</button>
   </nav>
 
   <button class="logo" type="button" aria-label="返回主视觉">MO XU · WHU</button>
@@ -1108,6 +1119,12 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
 </div>
 
 <!-- HR & Interviewer Contact / Bio Ticket Card -->
+<dialog id="film" aria-labelledby="film-title">
+  <header><strong id="film-title">ViLiRAG · 从细节，到全局</strong><button type="button" aria-label="关闭视频">×</button></header>
+  <video controls playsinline preload="none" src="./videos/vilirag.mp4">
+    <track kind="subtitles" srclang="zh" label="中文" src="./videos/vilirag.vtt">
+  </video>
+</dialog>
 <div class="modal-bg" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
     <span class="hole h1"></span>
@@ -1264,6 +1281,16 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   const btnContacts = document.querySelector('.t3');
   const logoBtn = document.querySelector('.logo');
   const hint = document.querySelector('.hint');
+  const film = document.getElementById('film');
+  const player = film.querySelector('video');
+  document.querySelector('.vili').addEventListener('click', () => {
+    film.showModal();
+    player.play().catch(() => {}); // Native controls remain available.
+  });
+  film.querySelector('button').addEventListener('click', () => film.close());
+  film.addEventListener('click', e => { if (e.target === film) film.close(); });
+  film.addEventListener('close', () => player.pause());
+
   const modal = document.getElementById('contactModal');
   const closeModalBtn = document.getElementById('closeModal');
 
@@ -1853,7 +1880,7 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   });
 
   window.addEventListener('wheel', (e) => {
-    if (modal.classList.contains('open')) return;
+    if (film.open || modal.classList.contains('open')) return;
     e.preventDefault();
     if (busy) return;
     if (Math.abs(e.deltaY) < 18) return;
@@ -1871,18 +1898,18 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
   let touchStartX = 0;
   let touchStartY = 0;
   window.addEventListener('touchstart', (e) => {
-    if (modal.classList.contains('open') || !e.touches || !e.touches.length) return;
+    if (film.open || modal.classList.contains('open') || !e.touches || !e.touches.length) return;
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
   }, { passive: true });
 
   window.addEventListener('touchmove', (e) => {
-    if (modal.classList.contains('open')) return;
+    if (film.open || modal.classList.contains('open')) return;
     e.preventDefault();
   }, { passive: false });
 
   window.addEventListener('touchend', (e) => {
-    if (modal.classList.contains('open') || busy || !e.changedTouches || !e.changedTouches.length) return;
+    if (film.open || modal.classList.contains('open') || busy || !e.changedTouches || !e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     const ax = Math.abs(dx);
@@ -1903,7 +1930,8 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) { closeModal(); return; }
-    if (modal.classList.contains('open')) return;
+    if (film.open || modal.classList.contains('open')) return;
+    if (e.target === document.querySelector('.vili')) return;
     const k = e.key;
     if (k === 'ArrowDown' || k === 'PageDown' || e.code === 'Space' || k === ' ') {
       e.preventDefault();
