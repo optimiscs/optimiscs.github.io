@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>莫栩 · 面试放映</title>
+<link rel="stylesheet" href="talk.css">
+<body>
+<header><button id="leave">← 主页</button><strong>MO XU　/　武汉大学</strong><button id="full" title="全屏 F">全屏 ⤢</button></header>
+<main><div id="stage"></div></main>
+<aside id="menu" hidden aria-label="幻灯片目录"></aside>
+<footer>
+<button id="overview" title="全部幻灯片 G">▦ 目录</button>
+<button id="back" aria-label="上一页">←</button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="下一页">→</button>
+<button id="zoom" title="放大 Z">放大 ＋</button>
+</footer>
+<progress max="23" value="1"></progress>
+<div id="entry" aria-hidden="true"><div><img src="pages/01.webp" alt=""></div></div>
+<script src="titles.js"></script><script src="talk.js"></script>
+</body></html>
