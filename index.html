@@ -271,7 +271,7 @@ html, body {
   z-index: 6;
   font-family: 'Caveat Brush', cursive;
   font-weight: 400;
-  font-size: 76px;
+  font-size: 54px;
   line-height: 1;
   color: #fff;
   letter-spacing: -.5px;
@@ -891,11 +891,11 @@ body.is-case .nav-case.prev.dim { opacity: .45; }
 
   .m-script {
     position: absolute;
-    right: 6vw;
+    right: 24vw;
     top: calc(12px + 96 * var(--n) + 14vw);
     font-family: 'Caveat Brush', cursive;
     font-weight: 400;
-    font-size: 13vw;
+    font-size: 9vw;
     line-height: 1;
     color: #fff;
     letter-spacing: -.5px;
@@ -1064,7 +1064,7 @@ nav .tag, .ui .logo { background:#fff; color:#000; }
       <div class="hit"></div>
     </div>
 
-    <div class="script pre" aria-hidden="true">agent · rag · rl</div>
+    <div class="script pre" aria-hidden="true">agent · rag · post train</div>
 
     <video class="trans" muted playsinline preload="auto"></video>
 
@@ -1118,7 +1118,7 @@ nav .tag, .ui .logo { background:#fff; color:#000; }
     </defs>
     <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#m-wm-grad)">MO XU · AI</text>
   </svg>
-  <div class="m-only m-script pre" aria-hidden="true">agent · rag · rl</div>
+  <div class="m-only m-script pre" aria-hidden="true">agent · rag · post train</div>
   <div class="m-only m-badge" aria-hidden="true"></div>
 
   <!-- Case UI -->
@@ -1574,7 +1574,7 @@ nav .tag, .ui .logo { background:#fff; color:#000; }
         const rot = el === mScript ? 'rotate(-7deg)' : 'rotate(-8deg)';
         anim(el, [
           { opacity: 0, clipPath: 'inset(0 100% 0 0)', transform: rot },
-          { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: rot }
+          { opacity: 1, clipPath: 'inset(-20% -6% -30% -6%)', transform: rot }
         ], { duration: 900, delay: 1050, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
       });
       let mainBadgeAnim = null;
@@ -1623,7 +1623,7 @@ nav .tag, .ui .logo { background:#fff; color:#000; }
     [scriptEl, mScript].forEach((el) => {
       cancelAnims(el);
       const rot = el === mScript ? 'rotate(-7deg)' : 'rotate(-8deg)';
-      anim(el, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)', transform: rot }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: rot }], { duration: 700, delay: 250, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
+      anim(el, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)', transform: rot }, { opacity: 1, clipPath: 'inset(-20% -6% -30% -6%)', transform: rot }], { duration: 700, delay: 250, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
     });
     let bAnim = null;
     [badge, mBadge].forEach((el) => {
